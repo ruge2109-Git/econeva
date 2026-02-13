@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "./components/SmoothScroll";
 import CustomCursor from "./components/CustomCursor";
+import ScrollToTop from "./components/ScrollToTop";
 
 const inter = Inter({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700"], variable: '--font-inter' });
 
@@ -30,6 +31,7 @@ export default function RootLayout({
         <SmoothScroll>
           <CustomCursor />
           {children}
+          <ScrollToTop />
         </SmoothScroll>
       </body>
     </html>

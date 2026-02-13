@@ -24,7 +24,7 @@ export default function Pillars() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="nosotros" ref={ref} className="py-32 px-6 bg-pure-white overflow-hidden relative">
+    <section id="nosotros" ref={ref} className="py-20 md:py-32 px-4 md:px-6 bg-pure-white overflow-hidden relative">
       {/* Decorative Blob */}
       <div className="absolute -left-[300px] top-1/2 w-[600px] h-[600px] bg-neutral-soft/40 rounded-full blur-[120px] -translate-y-1/2" />
 
@@ -50,7 +50,7 @@ export default function Pillars() {
             {pillars.map((pillar, index) => (
               <motion.div
                 key={pillar.title}
-                className="group relative p-10 bg-white rounded-[2rem] border border-neutral-soft shadow-lg hover:shadow-2xl hover:border-accent/30 transition-all duration-500 hover:-translate-x-4"
+                className="group relative p-6 md:p-10 bg-white rounded-[2rem] border border-neutral-soft shadow-lg hover:shadow-2xl hover:border-accent/30 transition-all duration-500 hover:-translate-x-4"
                 initial={{ opacity: 0, x: 100 }}
                 animate={isInView ? { opacity: 1, x: 0 } : {}}
                 transition={{ duration: 0.6, delay: index * 0.2 }}

@@ -25,36 +25,36 @@ export default function Navbar() {
     }
   });
 
-  const menuVariants = {
+  const menuOverlayVariants = {
     closed: {
       opacity: 0,
-      x: "100%",
       transition: {
-        duration: 0.5,
-        ease: [0.22, 1, 0.36, 1] as [number, number, number, number]
+        duration: 0.4,
+        ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
+        when: "afterChildren"
       }
     },
     open: {
       opacity: 1,
-      x: 0,
       transition: {
-        duration: 0.5,
-        ease: [0.22, 1, 0.36, 1] as [number, number, number, number]
+        duration: 0.4,
+        ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
+        when: "beforeChildren",
+        staggerChildren: 0.1
       }
     }
   };
 
-  const linkVariants = {
-    closed: { y: 20, opacity: 0 },
-    open: (i: number) => ({
+  const menuItemVariants = {
+    closed: { y: 40, opacity: 0 },
+    open: {
       y: 0,
       opacity: 1,
       transition: {
-        delay: 0.3 + i * 0.1,
-        duration: 0.5,
+        duration: 0.6,
         ease: [0.22, 1, 0.36, 1] as [number, number, number, number]
       }
-    })
+    }
   };
 
   return (
@@ -72,11 +72,11 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 group z-[60]">
+        <Link href="/" className="flex items-center gap-2 group z-[60]" onClick={() => setMenuOpen(false)}>
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="text-white font-bold text-2xl tracking-tighter"
+            className="text-white font-bold text-2xl tracking-tighter relative"
           >
             ECONEVA
           </motion.div>
@@ -117,19 +117,25 @@ export default function Navbar() {
 
         {/* Mobile Toggle Button */}
         <button 
-          className="md:hidden z-[60] text-white p-2 focus:outline-none"
+          className="md:hidden z-[60] text-white p-2 focus:outline-none mix-blend-difference"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
         >
-          <div className="relative w-6 h-5">
-            <span 
-              className={`absolute left-0 w-full h-0.5 bg-white transition-all duration-300 ${menuOpen ? 'top-2 rotate-45' : 'top-0'}`} 
+          <div className="relative w-8 h-8 flex flex-col items-center justify-center gap-1.5">
+            <motion.span 
+              animate={menuOpen ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }}
+              className="w-8 h-0.5 bg-white origin-center"
+              transition={{ duration: 0.3 }}
             />
-            <span 
-              className={`absolute left-0 w-full h-0.5 bg-white transition-all duration-300 top-2 ${menuOpen ? 'opacity-0' : 'opacity-100'}`} 
+            <motion.span 
+              animate={menuOpen ? { opacity: 0 } : { opacity: 1 }}
+              className="w-8 h-0.5 bg-white"
+              transition={{ duration: 0.3 }}
             />
-            <span 
-              className={`absolute left-0 w-full h-0.5 bg-white transition-all duration-300 ${menuOpen ? 'top-2 -rotate-45' : 'top-4'}`} 
+            <motion.span 
+              animate={menuOpen ? { rotate: -45, y: -8 } : { rotate: 0, y: 0 }}
+              className="w-8 h-0.5 bg-white origin-center"
+              transition={{ duration: 0.3 }}
             />
           </div>
         </button>
@@ -139,25 +145,25 @@ export default function Navbar() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            className="fixed inset-0 z-50 bg-primary-dark/95 backdrop-blur-xl flex flex-col items-center justify-center md:hidden"
-            variants={menuVariants}
+            className="fixed inset-0 z-50 bg-black flex flex-col items-center justify-center md:hidden h-[100dvh]"
+            variants={menuOverlayVariants}
             initial="closed"
             animate="open"
             exit="closed"
           >
-            <div className="flex flex-col items-center gap-8">
+            {/* Background Texture (Optional, reduced opacity) */}
+            <div className="absolute inset-0 opacity-10 pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')] brightness-50 contrast-150" />
+            
+            <div className="flex flex-col items-center gap-8 relative z-10 w-full px-6 text-center">
               {['Manifiesto', 'Servicios', 'Proyectos', 'Experiencia', 'Contacto'].map((item, i) => (
                 <motion.div
                   key={item}
-                  custom={i}
-                  variants={linkVariants}
-                  initial="closed"
-                  animate="open"
-                  exit="closed"
+                  variants={menuItemVariants}
+                  className="w-full"
                 >
                   <Link 
                     href={`#${item.toLowerCase()}`}
-                    className="text-4xl font-light text-white hover:text-accent transition-colors duration-300 tracking-tight"
+                    className="block text-5xl font-light text-white hover:text-accent transition-colors duration-300 tracking-tighter py-2"
                     onClick={() => setMenuOpen(false)}
                   >
                     {item}
@@ -165,6 +171,13 @@ export default function Navbar() {
                 </motion.div>
               ))}
             </div>
+            
+            <motion.div 
+              variants={menuItemVariants}
+              className="absolute bottom-12 text-white/30 text-xs tracking-[0.3em] uppercase"
+            >
+              Est. 2024 — Colombia
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

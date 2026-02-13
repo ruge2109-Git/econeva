@@ -36,20 +36,20 @@ export default function Services() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="servicios" ref={ref} className="py-32 px-6 relative bg-charcoal-deep overflow-hidden">
+    <section id="servicios" ref={ref} className="py-20 md:py-32 px-4 md:px-6 relative bg-charcoal-deep overflow-hidden">
       {/* Background Soft Gradients */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[100px] translate-x-1/2 -translate-y-1/2 pointer-events-none" />
       
       <div className="max-w-7xl mx-auto relative z-10">
         <motion.div
-          className="mb-24 flex flex-col md:flex-row items-end justify-between gap-8"
+          className="mb-12 md:mb-24 flex flex-col md:flex-row items-end justify-between gap-8"
           initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
         >
           <div>
             <span className="text-accent tracking-widest uppercase text-sm font-semibold mb-4 block">Capacidades</span>
-            <h2 className="text-white text-5xl md:text-7xl font-bold tracking-tight">
+            <h2 className="text-white text-4xl md:text-5xl lg:text-7xl font-bold tracking-tight">
               Soluciones <br className="hidden md:block"/> Integrales.
             </h2>
           </div>
@@ -62,7 +62,7 @@ export default function Services() {
           {services.map((service, index) => (
             <motion.div
               key={service.title}
-              className={`relative group p-8 rounded-[2rem] bg-gradient-to-br ${service.color} border border-white/5 backdrop-blur-sm transition-all duration-500 hover:-translate-y-2 hover:border-white/20 hover:shadow-2xl hover:shadow-accent/5`}
+              className={`relative group p-6 md:p-8 rounded-[1.5rem] md:rounded-[2rem] bg-gradient-to-br ${service.color} border border-white/5 backdrop-blur-sm transition-all duration-500 hover:-translate-y-2 hover:border-white/20 hover:shadow-2xl hover:shadow-accent/5`}
               initial={{ opacity: 0, y: 60 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: index * 0.1 }}

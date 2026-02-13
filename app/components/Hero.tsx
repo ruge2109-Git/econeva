@@ -3,20 +3,25 @@
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 
+import Image from 'next/image';
+
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-primary-dark">
-      {/* Background Ambience */}
-      <div className="absolute inset-0 z-0 overflow-hidden">
-        <div className="absolute -top-[20%] -left-[10%] w-[70vw] h-[70vw] bg-accent/10 rounded-full blur-[120px] animate-float" />
-        <div className="absolute top-[40%] -right-[10%] w-[60vw] h-[60vw] bg-blue-900/10 rounded-full blur-[100px] animate-pulse-slow" />
-        
-        {/* Organic Mesh Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary-dark/50 to-primary-dark" />
+    <section className="relative min-h-[90dvh] md:min-h-screen flex items-center justify-center overflow-hidden bg-primary-dark">
+      {/* Cinematic Background Image */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="/images/hero/hero-bg.jpg"
+          alt="Architectural detail"
+          fill
+          className="object-cover opacity-60 mix-blend-overlay scale-105 animate-pulse-slow"
+          priority
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-primary-dark" />
       </div>
 
       {/* Main Content */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 pt-20">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 pt-24 md:pt-20">
         <div className="grid lg:grid-cols-12 gap-12 items-center">
           
           {/* Text Content */}
@@ -26,7 +31,7 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
             >
-              <h1 className="text-[12vw] lg:text-[7rem] font-bold leading-[0.9] tracking-tighter text-white mb-8 mix-blend-overlay">
+              <h1 className="text-5xl sm:text-7xl lg:text-[7rem] font-bold leading-[0.95] tracking-tighter text-white mb-6 md:mb-8 mix-blend-overlay">
                 Future <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-neutral-soft to-gray-500">
                   Built Now.
@@ -73,17 +78,29 @@ export default function Hero() {
           {/* Visual Element (Abstract/Modern) */}
           <div className="lg:col-span-4 hidden lg:block relative h-[600px]">
             <motion.div
-              className="absolute inset-0 bg-gradient-to-tr from-accent to-neutral-soft rounded-[3rem] opacity-20 blur-2xl"
+              className="absolute inset-0 bg-accent rounded-[3rem] opacity-20 blur-3xl"
               animate={{ 
                 scale: [1, 1.1, 1],
                 rotate: [0, 5, 0]
               }}
               transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
             />
-            <div className="relative h-full w-full rounded-[2rem] overflow-hidden border border-white/10 backdrop-blur-xl bg-white/5 p-8 flex flex-col justify-end">
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-              <h3 className="text-3xl font-light text-white relative z-10 mb-2">Econeva HQ</h3>
-              <p className="text-accent relative z-10">Proyecto Destacado 2026</p>
+            <div className="relative h-full w-full rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl group">
+              <Image
+                src="/images/hero/featured-project.jpg"
+                alt="Econeva SAS Render"
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+              
+              <div className="absolute bottom-0 left-0 w-full p-8">
+                <span className="px-3 py-1 bg-accent/20 border border-accent/30 text-accent text-xs uppercase tracking-wider font-bold rounded-full mb-4 inline-block backdrop-blur-md">
+                  En Construcción
+                </span>
+                <h3 className="text-3xl font-bold text-white mb-1">Econeva SAS</h3>
+                <p className="text-gray-300 font-light text-sm">El futuro de la arquitectura sostenible.</p>
+              </div>
             </div>
           </div>
         </div>

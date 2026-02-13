@@ -5,10 +5,7 @@ const nextConfig = {
     // We ignore them to ensure deployment succeeds even with strict checks.
     ignoreBuildErrors: true,
   },
-  eslint: {
-    // Ignore eslint during build to prevent non-critical formatting issues from blocking deploy
-    ignoreDuringBuilds: true,
-  },
+  // Removed unsupported eslint options
 };
 
 export default nextConfig;
